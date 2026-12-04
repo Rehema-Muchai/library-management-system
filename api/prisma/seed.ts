@@ -88,3 +88,12 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+
+    // Seed a Study Space
+  await prisma.space.create({
+    data: {
+      name: 'Room A',
+      capacity: 4,
+    },
+  });
+  console.log('Seeded study space.');
