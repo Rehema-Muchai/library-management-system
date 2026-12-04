@@ -38,6 +38,9 @@ const bcrypt = __importStar(require("bcryptjs"));
 const prisma = new client_1.PrismaClient();
 async function main() {
     console.log('Start seeding...');
+    await prisma.booking.deleteMany();
+    await prisma.borrowRequest.deleteMany();
+    await prisma.space.deleteMany();
     await prisma.review.deleteMany();
     await prisma.book.deleteMany();
     await prisma.genre.deleteMany();
@@ -97,6 +100,13 @@ async function main() {
         },
     });
     console.log('Seeded patron user.');
+    await prisma.space.create({
+        data: {
+            name: 'Room A',
+            capacity: 4,
+        },
+    });
+    console.log('Seeded study space.');
     console.log('Seeding finished.');
 }
 main()

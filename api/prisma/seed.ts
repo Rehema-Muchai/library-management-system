@@ -7,6 +7,9 @@ async function main() {
   console.log('Start seeding...');
 
   // 0. Clear existing data (order matters because of foreign keys)
+  await prisma.booking.deleteMany();
+  await prisma.borrowRequest.deleteMany();
+  await prisma.space.deleteMany();
   await prisma.review.deleteMany();
   await prisma.book.deleteMany();
   await prisma.genre.deleteMany();
@@ -77,6 +80,15 @@ async function main() {
   });
   console.log('Seeded patron user.');
 
+  // 6. Seed a Study Space
+  await prisma.space.create({
+    data: {
+      name: 'Room A',
+      capacity: 4,
+    },
+  });
+  console.log('Seeded study space.');
+
   console.log('Seeding finished.');
 }
 
@@ -88,12 +100,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-
-    // Seed a Study Space
-  await prisma.space.create({
-    data: {
-      name: 'Room A',
-      capacity: 4,
-    },
-  });
-  console.log('Seeded study space.');

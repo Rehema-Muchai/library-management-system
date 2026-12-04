@@ -1,4 +1,3 @@
-import { describe, it, expect } from 'vitest';
 import { calculateFine } from './fine-calculator';
 
 describe('calculateFine', () => {
@@ -10,7 +9,7 @@ describe('calculateFine', () => {
 
   it('charges for each day late', () => {
     const due = new Date('2026-01-10');
-    const returned = new Date('2026-01-13'); // 3 days late
+    const returned = new Date('2026-01-13');
     expect(calculateFine(due, returned)).toBe(30);
   });
 });
